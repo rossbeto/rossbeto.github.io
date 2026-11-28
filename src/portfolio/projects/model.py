@@ -1,10 +1,19 @@
 """Project front matter (`docs/projects/<slug>.md`). Pure, no I/O."""
 
+import posixpath
 import re
 from enum import StrEnum
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Discriminator,
+    Field,
+    Tag,
+    model_validator,
+)
 
 from portfolio.model import no_placeholder
 
@@ -65,17 +74,21 @@ class Project(BaseModel):
     meta: ProjectMeta
 
 
-# Synced projects (Phase 006): data/projects.yml lists public repos whose `docs/portfolio-card.md`
-# becomes the project page, pinned to a commit.
+# Synced projects (Phase 006): data/projects.yml lists the projects whose portfolio card becomes
+# the project page. Two modes:
+#   repo  (default) the card and media are read from a public GitHub repo, pinned to a commit;
+#   local the card and media are files in data/projects/<slug>/ (any repo, public or private,
+#         no network): copy the card there and edit it in this repo.
 
 SHA = r"^[0-9a-f]{40}$"
 REPO = r"^[\w.-]+/[\w.-]+$"
+LOCAL_DIR = "data/projects"  # local cards: data/projects/<slug>/<card>, relative to the root
 
 
 def _repo_path(value: str) -> str:
-    """A file inside the repo: relative, no `..`, plain characters."""
+    """A file inside the repo (or the local folder): relative, no `..`, plain characters."""
     if not re.fullmatch(r"[\w./-]+", value) or value.startswith("/") or ".." in value:
-        raise ValueError(f"expected a file path inside the repository, got {value!r}")
+        raise ValueError(f"expected a relative file path without '..', got {value!r}")
     return value
 
 
@@ -97,14 +110,13 @@ class SourceMeta(BaseModel):
     order: int = 100
 
 
-class ProjectSource(BaseModel):
+class _Source(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     slug: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]*$")]
-    repo: Annotated[str, Field(pattern=REPO)]  # owner/name, public
-    ref: Annotated[str, Field(pattern=SHA)]  # a full commit SHA: reproducible and reviewed
-    card: RepoPath = "docs/portfolio-card.md"
-    media: list[RepoPath] = []
+    repo: Annotated[str, Field(pattern=REPO)]  # owner/name on GitHub
+    card: RepoPath
+    media: list[RepoPath] = []  # paths in the same tree as `card` (repo, or the local folder)
     meta: SourceMeta
 
     @model_validator(mode="after")
@@ -119,6 +131,79 @@ class ProjectSource(BaseModel):
         """The generated page, relative to docs/."""
         return f"projects/{self.slug}.md"
 
-    def asset(self, repo_path: str) -> str:
+    def asset(self, media_path: str) -> str:
         """Where a media file is copied, relative to docs/."""
-        return f"assets/projects/{self.slug}/{repo_path.rsplit('/', 1)[-1]}"
+        return f"assets/projects/{self.slug}/{media_path.rsplit('/', 1)[-1]}"
+
+    @property
+    def repo_url(self) -> str:
+        return f"https://github.com/{self.repo}"
+
+
+class RepoSource(_Source):
+    """The card lives in a public repo and is read at a pinned commit."""
+
+    mode: Literal["repo"] = "repo"
+    ref: Annotated[str, Field(pattern=SHA)]  # a full commit SHA: reproducible and reviewed
+    card: RepoPath = "docs/portfolio-card.md"
+
+    @property
+    def public(self) -> bool:
+        return True  # sync reads public repos only
+
+    @property
+    def origin(self) -> str:
+        return f"{self.repo}@{self.ref[:12]} ({self.card})"
+
+    def link_url(self, path: str) -> str | None:
+        """A file link relative to the card → the file on GitHub at the pinned commit."""
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(self.card), path))
+        if resolved.startswith(".."):
+            return None
+        return f"{self.repo_url}/blob/{self.ref}/{resolved}"
+
+
+class LocalSource(_Source):
+    """The card and media are files in data/projects/<slug>/, edited in this repo."""
+
+    mode: Literal["local"]
+    card: RepoPath = "portfolio-card.md"
+    repo_public: bool = False  # private: the page never links to the repo (tested)
+    # Only for a public repo: relative links in the card point at `branch`, resolved from
+    # `repo_dir`, the folder the card sits in inside the repo.
+    branch: Annotated[str, Field(pattern=r"^[\w./-]+$")] = "main"
+    repo_dir: RepoPath = "docs"
+
+    @property
+    def public(self) -> bool:
+        return self.repo_public
+
+    @property
+    def folder(self) -> str:
+        """The card's folder, relative to the project root."""
+        return f"{LOCAL_DIR}/{self.slug}"
+
+    @property
+    def origin(self) -> str:
+        return f"{self.folder}/{self.card}"
+
+    def link_url(self, path: str) -> str | None:
+        """A file link relative to the card → the repo file on `branch`; None if private."""
+        if not self.repo_public:
+            return None
+        resolved = posixpath.normpath(posixpath.join(self.repo_dir, path))
+        if resolved.startswith(".."):
+            return None
+        return f"{self.repo_url}/blob/{self.branch}/{resolved}"
+
+
+def _mode(value: object) -> str:
+    if isinstance(value, dict):
+        return str(value.get("mode", "repo"))
+    return str(getattr(value, "mode", "repo"))
+
+
+ProjectSource = Annotated[
+    Annotated[RepoSource, Tag("repo")] | Annotated[LocalSource, Tag("local")],
+    Discriminator(_mode),
+]

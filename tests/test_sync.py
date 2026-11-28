@@ -98,6 +98,47 @@ def test_no_sources(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["sync-projects", "--root", str(tmp_path), "--check"]) == 0
 
 
+def _local_root(root: Path) -> Path:
+    """A local card next to the repo one: read from data/projects/web/, never fetched."""
+    folder = root / "data" / "projects" / "web"
+    (folder / "media").mkdir(parents=True)
+    (folder / "portfolio-card.md").write_text(
+        CARD.replace("](../README.md)", "](https://example.org/readme)")
+        .replace("[architecture.md](architecture.md)", "architecture notes")
+        .replace("](interview-notes.md#", "](https://example.org/notes#")
+        .replace("[adr/README.md](adr/README.md)", "ADRs")
+        .replace("[`e2e/demo/record_demo.py`](../e2e/demo/record_demo.py), ", "")
+        .replace("[`media/tlb.tape`](media/tlb.tape)", "a VHS tape")
+        .replace("https://github.com/rossbeto/prj_django_tenant_lab", "private for now")
+    )
+    (folder / "media" / "demo.gif").write_bytes(b"GIF89a-local")
+    with (root / "data" / "projects.yml").open("a") as f:
+        f.write(
+            "  - slug: web\n    mode: local\n    repo: me/private\n"
+            "    media: [media/demo.gif]\n"
+            "    meta: {summary: Local., stage: active, kind: lab, tags: [django]}\n"
+        )
+    return folder
+
+
+def test_local_cards_are_read_from_disk_and_never_bumped(root: Path) -> None:
+    _local_root(root)
+    assert main(["sync-projects", "--root", str(root), "--bump"]) == 0
+    page = (root / "docs" / "projects" / "web.md").read_text()
+    assert "repo_public: false" in page and "me/private" not in page.split("---")[2]
+    assert (root / "docs/assets/projects/web/demo.gif").read_bytes() == b"GIF89a-local"
+    assert all(c[0] == "me/lab" for c in cli._calls)  # type: ignore[attr-defined]
+    assert main(["sync-projects", "--root", str(root), "--check"]) == 0
+
+
+def test_a_missing_local_file_is_a_clean_error(
+    root: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (_local_root(root) / "media" / "demo.gif").unlink()
+    assert main(["sync-projects", "--root", str(root)]) == 1
+    assert "data/projects/web/media/demo.gif: no such file" in capsys.readouterr().err
+
+
 # The GitHub adapter, with urllib and git replaced.
 
 

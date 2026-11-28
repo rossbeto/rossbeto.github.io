@@ -27,6 +27,7 @@ from portfolio.cv.load import CVError
 from portfolio.frontmatter import FrontMatterError
 from portfolio.github import FetchError, fetch_raw, latest_commit
 from portfolio.projects.card import CardError
+from portfolio.projects.model import RepoSource
 from portfolio.projects.sources import SourceError, bump_ref, load_sources
 
 
@@ -60,21 +61,24 @@ def generate(root: Path, *, pdf: PdfMode = PdfMode.AUTO) -> None:
 
 
 def sync_projects(root: Path, *, check: bool = False, bump: bool = False) -> int:
-    """Pages and media from the repos in data/projects.yml, at their pinned commits.
+    """Pages and media from the cards in data/projects.yml: repo cards at their pinned commits,
+    local cards from data/projects/<slug>/ (no network).
 
-    `--bump` first moves each `ref` to the repo's latest commit (the update workflow);
+    `--bump` first moves each repo source's `ref` to its latest commit (the update workflow);
     `--check` writes nothing and returns 1 when the committed files differ (CI drift check).
     """
     sources_file = root / "data" / "projects.yml"
     sources = load_sources(sources_file)
     if bump:
         for source in sources:
+            if not isinstance(source, RepoSource):
+                continue
             latest = latest_commit(source.repo)
             if latest != source.ref:
                 bump_ref(sources_file, source.ref, latest)
                 print(f"{source.slug}: {source.ref[:12]} -> {latest[:12]}")
         sources = load_sources(sources_file)
-    files = build_synced_projects(sources, fetch_raw)
+    files = build_synced_projects(sources, fetch_raw, root)
     docs = root / "docs"
     if check:
         stale = drift(files, docs)

@@ -29,10 +29,10 @@ docker-pdf:      ## `make pdf` in a container, for a host without Pango (install
 	    pip install -q uv==0.11.3; uv sync --frozen -q; uv run portfolio generate; \
 	    chown -R $(shell id -u):$(shell id -g) docs/cv docs/projects generated overrides/partials'
 
-projects-sync:   ## project pages from their repos' portfolio cards, at the refs in data/projects.yml (network)
+projects-sync:   ## project pages from the portfolio cards in data/projects.yml (repo cards: network; local cards: data/projects/)
 	$(UV) run portfolio sync-projects
 
-projects-check:  ## fail if synced project pages differ from their pinned cards (network; CI runs it)
+projects-check:  ## fail if synced project pages differ from their cards (CI runs it)
 	$(UV) run portfolio sync-projects --check
 
 social-images:   ## re-render the share-preview card and touch icon from data/cv.yml (Docker), then commit them

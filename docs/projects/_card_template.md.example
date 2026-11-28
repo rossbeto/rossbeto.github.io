@@ -1,7 +1,9 @@
 # Portfolio card: <slug>
 
-<!-- The single source the github.io portfolio site ingests (docs/portfolio-card.md in the
-     project repo). Keep the headings stable: the sync fails on a missing or unknown section. -->
+<!-- The single source the github.io portfolio site ingests: docs/portfolio-card.md in a public
+     project repo (mode: repo), or data/projects/<slug>/portfolio-card.md in the site repo
+     (mode: local; a private repo's card must not link into the repo, so drop the Repository and
+     relative links). Keep the headings stable: the sync fails on a missing or unknown section. -->
 
 ## Title
 short-name: what it is in a few words (≤ 60 characters)

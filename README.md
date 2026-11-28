@@ -56,22 +56,29 @@ the PDF short, `x_print: false` on an entry keeps it on the web page only.
 
 `featured: true` puts the card on the home page (up to 3).
 
-## Sync a project from its repo
+## Sync a project page from a portfolio card
 
-A **public** project can keep its write-up next to its code, in `docs/portfolio-card.md`
-(template: `docs/projects/_card_template.md.example`). The card has exactly these `##`
-sections: **Title, Pitch, Media, Highlights, Tech stack, Links**; a missing, empty, repeated or
-unknown section stops the sync and names it.
+A project's write-up is a **portfolio card** (template: `docs/projects/_card_template.md.example`)
+with exactly these `##` sections: **Title, Pitch, Media, Highlights, Tech stack, Links**; a
+missing, empty, repeated or unknown section stops the sync and names it. Each entry in
+`data/projects.yml` picks where the card lives:
 
-1. Add the repo to `data/projects.yml` with `ref` (a full commit SHA), the `media` files to copy
-   and the site-only `meta` (summary, stage, kind, tags, poster image).
-2. `make projects-sync` writes `docs/projects/<slug>.md` and `docs/assets/projects/<slug>/…`:
-   links into the repo point at the file on GitHub **at that commit**; images must be listed in
-   `media` (no hotlinking). Add the nav line, `make check`, commit.
-3. Later updates: the `sync-projects` workflow (manual or weekly) bumps the refs and opens a pull
-   request. CI runs `make projects-check`, which fails if a synced page was edited by hand.
+| `mode` | Card and media | Network | Repo links in the card |
+|---|---|---|---|
+| `repo` (default) | `docs/portfolio-card.md` in a **public** repo, at `ref` (a full commit SHA) | HTTPS + `git ls-remote` | point at the file **at that commit** |
+| `local` | `data/projects/<slug>/portfolio-card.md` and its media, in this repo | none | public repo (`repo_public: true`): at `branch`; private repo: refused |
 
-Private repos are never synced (no token); their pages stay hand-written with `repo_public: false`.
+1. Add the entry with `media` (the files to copy; paths in the repo, or relative to the local
+   folder) and the site-only `meta` (summary, stage, kind, tags, poster image). For `local`, put
+   the card and media in `data/projects/<slug>/`.
+2. `make projects-sync` writes `docs/projects/<slug>.md` and `docs/assets/projects/<slug>/…`.
+   Images must be listed in `media` (no hotlinking). Add the nav line, `make check`, commit.
+3. Later updates: repo cards, the `sync-projects` workflow (manual or weekly) bumps the refs and
+   opens a pull request; local cards, edit the files and re-run `make projects-sync`. CI runs
+   `make projects-check`, which fails if a synced page was edited by hand.
+
+A private repo's card must be `local`; the page then never links to the repo (a card that links
+into it, or names its URL, is refused).
 
 ## Add a post
 

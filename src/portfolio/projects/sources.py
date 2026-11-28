@@ -1,11 +1,13 @@
-"""Adapter: read `data/projects.yml`, the list of synced project repos."""
+"""Adapter: read `data/projects.yml`, the list of synced projects (repo or local cards)."""
 
 from pathlib import Path
 
 import yaml
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
 
 from portfolio.projects.model import ProjectSource
+
+_SOURCE: TypeAdapter[ProjectSource] = TypeAdapter(ProjectSource)
 
 
 class SourceError(ValueError):
@@ -22,7 +24,7 @@ def load_sources(path: Path) -> list[ProjectSource]:
     sources = []
     for i, entry in enumerate(data.get("sources") or []):
         try:
-            sources.append(ProjectSource.model_validate(entry))
+            sources.append(_SOURCE.validate_python(entry))
         except ValidationError as exc:
             raise SourceError(f"{path.name}: sources[{i}]: {exc}") from exc
     slugs = [s.slug for s in sources]

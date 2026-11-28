@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import partial
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -21,7 +22,8 @@ from portfolio.pdf import PDFUnavailable, render_pdf
 from portfolio.projects.card import parse_card, render_synced_page
 from portfolio.projects.frontmatter import read_projects
 from portfolio.projects.index import render_featured, render_project_index
-from portfolio.projects.model import Kind, Project, ProjectSource
+from portfolio.projects.model import Kind, LocalSource, Project, ProjectSource
+from portfolio.projects.sources import SourceError
 
 MAX_PDF_PAGES = 3  # a CV that grew longer is a bug, not a layout detail
 
@@ -112,8 +114,12 @@ def build_projects(docs_dir: Path) -> ProjectOutputs:
 
 
 # Project sync (Phase 006). `fetch(repo, ref, path) -> bytes` is the GitHub adapter in
-# production and a dict lookup in tests.
+# production and a dict lookup in tests; local cards are read from `root/data/projects/<slug>/`.
 Fetch = Callable[[str, str, str], bytes]
+
+
+class LocalCardError(SourceError):
+    """A local card or media file is missing."""
 
 
 @dataclass(frozen=True)
@@ -122,19 +128,27 @@ class SyncedFile:
     data: bytes
 
 
-def build_synced_projects(sources: list[ProjectSource], fetch: Fetch) -> list[SyncedFile]:
-    """Every file the pinned sources produce: the page, then its media."""
+def _read_local(root: Path, source: LocalSource, path: str) -> bytes:
+    file = root / source.folder / path
+    if not file.is_file():
+        raise LocalCardError(f"{source.folder}/{path}: no such file")
+    return file.read_bytes()
+
+
+def build_synced_projects(
+    sources: list[ProjectSource], fetch: Fetch, root: Path
+) -> list[SyncedFile]:
+    """Every file the sources produce: the page, then its media."""
     files = []
     for source in sources:
-        card = parse_card(
-            fetch(source.repo, source.ref, source.card).decode("utf-8"),
-            f"{source.repo}/{source.card}",
-        )
+        if isinstance(source, LocalSource):
+            read = partial(_read_local, root, source)
+        else:
+            read = partial(fetch, source.repo, source.ref)
+        card = parse_card(read(source.card).decode("utf-8"), source.origin)
         page = render_synced_page(card, source)
         files.append(SyncedFile(source.page, page.encode("utf-8")))
-        files += [
-            SyncedFile(source.asset(m), fetch(source.repo, source.ref, m)) for m in source.media
-        ]
+        files += [SyncedFile(source.asset(m), read(m)) for m in source.media]
     return files
 
 
