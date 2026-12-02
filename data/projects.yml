@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: py-flask
+    mode: local
+    repo: rossbeto/prj_py_flask
+    repo_public: true
+    meta:
+      summary: "A Flask 3 service template with an app factory, blueprints, Flask-Smorest and marshmallow, on Postgres, with checked config per environment."
+      stage: active
+      kind: lab
+      tags: [python, flask, postgres, sqlalchemy, rest-api, template]
+      order: 74
