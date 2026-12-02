@@ -1,5 +1,5 @@
 ---
-title: "keyedge: API keys and a native sidecar that protects without becoming the outage"
+title: "keyedge: API keys and a native sidecar"
 summary: "API keys and a GraalVM-native sidecar that protects a service without becoming its outage."
 description: "API keys and a GraalVM-native sidecar that protects a service without becoming its outage."
 stage: "done"
@@ -41,4 +41,4 @@ Java 25 · Micronaut 5 · GraalVM native image · virtual threads · structured 
 
 ## Links
 
-- [Repository README]
+- [Repository README](https://github.com/rossbeto/prj_keyedge)
