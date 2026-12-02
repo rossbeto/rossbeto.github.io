@@ -86,6 +86,7 @@ nav:
   - Projects:                       # one line per project page (strict build fails if missing)
       - projects/index.md
       - tenantlab: projects/tenantlab.md
+      - keyedge: projects/keyedge.md
   - Blog:
       - blog/index.md
       - Tags: blog/tags.md
