@@ -76,6 +76,7 @@ def test_skipped_pdf_removes_a_stale_one_and_warns(
         raise PDFUnavailable("no Pango")
 
     monkeypatch.setattr(build, "render_pdf", unavailable)
+    monkeypatch.delenv("PORTFOLIO_PDF", raising=False)  # the default (auto); CI sets required
     assert main(["generate", "--root", str(root)]) == 0
     assert not stale.exists()
     assert "warning: PDF skipped: no Pango" in capsys.readouterr().err
