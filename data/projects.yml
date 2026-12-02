@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: ta-playwright-py
+    mode: local
+    repo: rossbeto/prj_ta_playwright_py
+    repo_public: true
+    meta:
+      summary: "pytest-playwright UI and API test kit with page objects, four target profiles, prod-safe filtering, sharding and traces."
+      stage: active
+      kind: lab
+      tags: [playwright, pytest, test-automation, e2e, python, allure, github-actions]
+      order: 80
