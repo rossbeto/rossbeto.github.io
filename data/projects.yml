@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: java-spring
+    mode: local
+    repo: rossbeto/prj_java_spring
+    repo_public: true
+    meta:
+      summary: "Spring Boot 4 notes service with Modulith modules, JPA and Flyway on Postgres, checked deployed profiles, a hardened image and Testcontainers."
+      stage: active
+      kind: lab
+      tags: [java, spring-boot, spring-modulith, postgresql, flyway, testcontainers, docker]
+      order: 51
