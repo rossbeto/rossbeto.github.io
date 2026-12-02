@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: api-rust-axum
+    mode: local
+    repo: rossbeto/prj_api_rust_axum
+    repo_public: true
+    meta:
+      summary: "A Rust API on axum and sqlx with embedded migrations and rustls; the Rust member of a five-language API family sharing one contract."
+      stage: active
+      kind: lab
+      tags: [rust, axum, sqlx, postgresql, rest-api, terraform, api-family]
+      order: 34
