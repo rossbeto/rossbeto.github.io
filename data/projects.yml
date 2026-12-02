@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: k8s-platform
+    mode: local
+    repo: rossbeto/prj_k8s_platform
+    repo_public: true
+    meta:
+      summary: "GitOps platform repo with Argo CD, Terraform EKS clusters for ci, stg and prod, and image promotion by pull request."
+      stage: active
+      kind: lab
+      tags: [kubernetes, gitops, argo-cd, terraform, aws-eks, external-secrets]
+      order: 20
