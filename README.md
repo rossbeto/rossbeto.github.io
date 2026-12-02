@@ -2,7 +2,8 @@
 
 Source of **https://rossbeto.github.io**: my CV, project write-ups and technical posts.
 Built with [MkDocs](https://www.mkdocs.org) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/),
-deployed to GitHub Pages by GitHub Actions on every push to `main`.
+deployed to GitHub Pages by GitHub Actions. Every workflow is manual (Actions → *workflow* → Run
+workflow, with a `branch` input): a push deploys nothing; run `pages` on `main` to publish.
 
 ## Run it locally
 
@@ -73,7 +74,7 @@ missing, empty, repeated or unknown section stops the sync and names it. Each en
    the card and media in `data/projects/<slug>/`.
 2. `make projects-sync` writes `docs/projects/<slug>.md` and `docs/assets/projects/<slug>/…`.
    Images must be listed in `media` (no hotlinking). Add the nav line, `make check`, commit.
-3. Later updates: repo cards, the `sync-projects` workflow (manual or weekly) bumps the refs and
+3. Later updates: repo cards, the `sync-projects` workflow (run it manually) bumps the refs and
    opens a pull request; local cards, edit the files and re-run `make projects-sync`. CI runs
    `make projects-check`, which fails if a synced page was edited by hand.
 

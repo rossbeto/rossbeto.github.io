@@ -8,10 +8,19 @@ name: sync-projects
 # A PR opened with GITHUB_TOKEN does not trigger other workflows (ci.yml), so the same checks run
 # here before the PR is opened. Needs: Settings > Actions > General > "Allow GitHub Actions to
 # create and approve pull requests".
+#
+# Manual only (Actions -> sync-projects -> Run workflow): no schedule. The job checks out the
+# `branch` input, and the pull request targets that branch.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 3 * * 1"         # Mondays 03:17 UTC
+    inputs:
+      branch:
+        description: "Branch, tag or commit SHA to run on"
+        required: true
+        default: main
+        type: string
+
+run-name: sync-projects on ${{ inputs.branch }}
 
 permissions:
   contents: read
@@ -32,6 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.branch }}
           fetch-depth: 0           # the forbidden-terms check reads commit messages
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
