@@ -88,6 +88,7 @@ nav:
       - tenantlab: projects/tenantlab.md
       - keyedge: projects/keyedge.md
       - ai-doc-extract: projects/ai-doc-extract.md
+      - ta-java: projects/ta-java.md
   - Blog:
       - blog/index.md
       - Tags: blog/tags.md

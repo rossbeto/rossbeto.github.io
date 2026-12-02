@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: ta-java
+    mode: local
+    repo: rossbeto/prj_ta_java
+    repo_public: true
+    meta:
+      summary: "Java 25 test kit with Playwright for Java and REST Assured, page objects, target profiles and prod-safe tags."
+      stage: active
+      kind: lab
+      tags: [java, playwright, rest-assured, junit, test-automation, maven]
+      order: 82
