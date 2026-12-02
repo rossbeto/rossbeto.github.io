@@ -32,3 +32,12 @@ sources:
       tags: [java, micronaut, graalvm, concurrency, aws-cdk, testing, security]
       featured: true
       order: 2
+  - slug: ai-doc-extract
+    mode: local
+    repo: rossbeto/prj_ai_doc_extract
+    meta:
+      summary: Invoices in, validated data out, doubtful ones to a person; the same code on the Anthropic API, Amazon Bedrock or a local Ollama model.
+      stage: active
+      kind: lab
+      tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
+      order: 3

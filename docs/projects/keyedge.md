@@ -19,7 +19,7 @@ order: 2
     I built this on my own time to work through problems I find interesting. Numbers on
     this page are test numbers, not production traffic.
 
-How do you issue and rotate Generated tokens safely, and check every request next to the service without making the
+How do you issue and rotate tokens safely, and check every request next to the service without making the
 checker the next outage? A Java 25 lab, run entirely on two local AWS emulators:
 - a control plane that stores only peppered hashes, with idempotent creation and overlap rotation;
 - a GraalVM-native sidecar: cached verdicts with single flight, a lock-free limiter proven with jcstress,
