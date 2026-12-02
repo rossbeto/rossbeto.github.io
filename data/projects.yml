@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: java-base
+    mode: local
+    repo: rossbeto/prj_java_base
+    repo_public: true
+    meta:
+      summary: "Java 25 Maven library template with Error Prone, NullAway, ArchUnit layers, jqwik properties, an 85% coverage gate and PIT mutation testing."
+      stage: active
+      kind: lab
+      tags: [java, maven, library-template, static-analysis, archunit, mutation-testing]
+      order: 50
