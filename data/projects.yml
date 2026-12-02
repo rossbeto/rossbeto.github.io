@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: ai-agent
+    mode: local
+    repo: rossbeto/prj_ai_agent
+    repo_public: true
+    meta:
+      summary: "Tool-using AI agent service where risky actions wait for human approval, every run has a budget, and every step is stored."
+      stage: active
+      kind: lab
+      tags: [python, fastapi, ai-agents, llm, anthropic, human-in-the-loop, ollama]
+      order: 11
