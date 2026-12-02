@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: py-fastapi
+    mode: local
+    repo: rossbeto/prj_py_fastapi
+    repo_public: true
+    meta:
+      summary: "A FastAPI service template on Postgres with RFC 9457 errors, health checks, OpenTelemetry and checked config for four environments."
+      stage: active
+      kind: lab
+      tags: [python, fastapi, postgres, sqlalchemy, rest-api, opentelemetry, docker, template]
+      order: 71
