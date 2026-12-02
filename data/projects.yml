@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: api-dotnet-aspnet
+    mode: local
+    repo: rossbeto/prj_api_dotnet_aspnet
+    repo_public: true
+    meta:
+      summary: "An ASP.NET Core Minimal API on .NET 10 with EF Core and a chiseled image; the C# member of a five-language API family."
+      stage: active
+      kind: lab
+      tags: [dotnet, csharp, aspnet-core, ef-core, postgresql, terraform, api-family]
+      order: 33
