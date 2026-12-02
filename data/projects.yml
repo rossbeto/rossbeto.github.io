@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: iac-cdk-java
+    mode: local
+    repo: rossbeto/prj_iac_cdk_java
+    repo_public: true
+    meta:
+      summary: "Java 25 CDK twin of my Python CDK template for one AWS service in ci, stg and prod; a parity test requires identical CloudFormation."
+      stage: active
+      kind: lab
+      tags: [aws, aws-cdk, java, iac, cdk-nag, parity, ecs-fargate]
+      order: 41
