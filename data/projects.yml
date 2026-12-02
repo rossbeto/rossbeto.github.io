@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: iac-cdk-py
+    mode: local
+    repo: rossbeto/prj_iac_cdk_py
+    repo_public: true
+    meta:
+      summary: "Python CDK app for one AWS container service in ci, stg and prod, with cdk-nag, typed prod rules and local emulator deploys."
+      stage: active
+      kind: lab
+      tags: [aws, aws-cdk, python, iac, cdk-nag, ecs-fargate, local-emulator]
+      order: 40
