@@ -4,7 +4,7 @@
 be files in this repository. Tested by scripts/tests/test_docs_policy.py (make docs-policy). -->
 
 ## Title
-keyedge: API keys and a native sidecar that protects without becoming the outage
+keyedge: API keys and a native sidecar
 
 ## Pitch
 How do you issue and rotate API keys safely, and check every request next to the service without making the
@@ -26,4 +26,5 @@ checker the next outage? A Java 25 lab, run entirely on two local AWS emulators:
 Java 25 · Micronaut 5 · GraalVM native image · virtual threads · structured concurrency · Project Reactor · DynamoDB · Secrets Manager · SSM · KMS · AWS CDK (Java and Python) · cdk-nag · Floci · AWS Emulator · jcstress · JMH · jqwik · PIT · ArchUnit · OpenTelemetry · Prometheus · Grafana · k6 · SOPS + age · cosign · Docker Compose · GitHub Actions
 
 ## Links
-- [Repository README]
+- [Repository README](https://github.com/rossbeto/prj_keyedge)
+
