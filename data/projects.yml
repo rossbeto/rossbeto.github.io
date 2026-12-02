@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: iac-terraform
+    mode: local
+    repo: rossbeto/prj_iac_terraform
+    repo_public: true
+    meta:
+      summary: "Terraform for one AWS container service in ci, stg and prod, with a root per stage, mocked-provider tests, tflint and Trivy."
+      stage: active
+      kind: lab
+      tags: [aws, terraform, iac, tflint, trivy, ecs-fargate, local-emulator]
+      order: 42
