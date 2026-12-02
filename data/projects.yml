@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: py-base
+    mode: local
+    repo: rossbeto/prj_py_base
+    repo_public: true
+    meta:
+      summary: "The shared Python 3.14 foundation of my template catalog, with layers, strict tooling and checked config for local, ci, stg and prod."
+      stage: active
+      kind: lab
+      tags: [python, template, tooling, architecture, configuration, ci]
+      order: 70
