@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: java-spring-ai
+    mode: local
+    repo: rossbeto/prj_java_spring_ai
+    repo_public: true
+    meta:
+      summary: "Spring AI service on Claude or a local model, with tools, streaming, structured output, pgvector RAG and citations; tests replay recorded responses."
+      stage: active
+      kind: lab
+      tags: [java, spring-ai, llm, rag, pgvector, anthropic, ollama, wiremock]
+      order: 52
