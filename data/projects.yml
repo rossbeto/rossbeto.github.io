@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: ta-perf
+    mode: local
+    repo: rossbeto/prj_ta_perf
+    repo_public: true
+    meta:
+      summary: "k6 and Locust load tests sharing one traffic mix, with typed per-stage p95 and error-rate thresholds and prod load off by default."
+      stage: active
+      kind: lab
+      tags: [performance, load-testing, k6, locust, python, slo]
+      order: 83
