@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: py-celery
+    mode: local
+    repo: rossbeto/prj_py_celery
+    repo_public: true
+    meta:
+      summary: "A FastAPI producer and Celery worker on RabbitMQ with job state in Postgres, leased items, safe retries and idempotent tasks."
+      stage: active
+      kind: lab
+      tags: [python, celery, rabbitmq, fastapi, postgres, background-jobs, idempotency, template]
+      order: 73
