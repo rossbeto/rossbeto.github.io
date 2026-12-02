@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: nuxt-ai-chat
+    mode: local
+    repo: rossbeto/prj_nuxt_ai_chat
+    repo_public: true
+    meta:
+      summary: "Nuxt 4 chat UI that streams a RAG backend's answers over SSE through a server route and shows citations and refusals."
+      stage: active
+      kind: lab
+      tags: [nuxt, vue, typescript, sse, streaming, rag, llm]
+      order: 61
