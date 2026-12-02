@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: py-django
+    mode: local
+    repo: rossbeto/prj_py_django
+    repo_public: true
+    meta:
+      summary: "A Django 6 service template with a reusable Job/JobItem module, SKIP LOCKED leases, retries with backoff and Celery on Redis."
+      stage: active
+      kind: lab
+      tags: [python, django, celery, postgres, background-jobs, concurrency, template]
+      order: 72
