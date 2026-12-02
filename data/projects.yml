@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: java-spring-kafka
+    mode: local
+    repo: rossbeto/prj_java_spring_kafka
+    repo_public: true
+    meta:
+      summary: "Spring Boot 4 Kafka service with a transactional outbox, a SKIP LOCKED relay using acks=all, an idempotent consumer and a dead-letter topic."
+      stage: active
+      kind: lab
+      tags: [java, spring-boot, kafka, transactional-outbox, idempotency, postgresql]
+      order: 53
