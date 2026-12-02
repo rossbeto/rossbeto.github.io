@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: api-py-fastapi
+    mode: local
+    repo: rossbeto/prj_api_py_fastapi
+    repo_public: true
+    meta:
+      summary: "A FastAPI service with Postgres, Alembic and ECS Terraform; the Python member of a five-language API family sharing one contract."
+      stage: active
+      kind: lab
+      tags: [python, fastapi, postgresql, rest-api, terraform, aws-ecs, api-family]
+      order: 30

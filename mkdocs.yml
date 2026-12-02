@@ -88,6 +88,7 @@ nav:
       - tenantlab: projects/tenantlab.md
       - keyedge: projects/keyedge.md
       - ai-doc-extract: projects/ai-doc-extract.md
+      - api-py-fastapi: projects/api-py-fastapi.md
   - Blog:
       - blog/index.md
       - Tags: blog/tags.md
