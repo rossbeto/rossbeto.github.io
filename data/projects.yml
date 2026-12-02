@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: api-java-spring
+    mode: local
+    repo: rossbeto/prj_api_java_spring
+    repo_public: true
+    meta:
+      summary: "A Spring Boot 4 API on Tomcat with virtual threads, JdbcClient and Flyway; the Java member of a five-language API family."
+      stage: active
+      kind: lab
+      tags: [java, spring-boot, postgresql, rest-api, flyway, terraform, api-family]
+      order: 32
