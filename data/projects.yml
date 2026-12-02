@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: ta-robot
+    mode: local
+    repo: rossbeto/prj_ta_robot
+    repo_public: true
+    meta:
+      summary: "Robot Framework UI and API suites on the Browser library, with typed keyword libraries, pabot, Robocop and prod-safe tags."
+      stage: active
+      kind: lab
+      tags: [robot-framework, playwright, test-automation, e2e, python, pabot]
+      order: 81
