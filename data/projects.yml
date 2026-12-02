@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: java-micronaut
+    mode: local
+    repo: rossbeto/prj_java_micronaut
+    repo_public: true
+    meta:
+      summary: "Micronaut 5 notes service on Gradle Kotlin DSL, with Micronaut Data JDBC, compile-time Serde, Flyway on Postgres and the same quality gates."
+      stage: active
+      kind: lab
+      tags: [java, micronaut, gradle, postgresql, flyway, testcontainers]
+      order: 54
