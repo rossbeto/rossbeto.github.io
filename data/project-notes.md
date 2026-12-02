@@ -19,7 +19,7 @@ sources: []
     card: docs/portfolio-card.md
     media: [docs/media/native-vs-jvm.svg, docs/media/vt-vs-reactor.svg]
     meta:
-      summary: API keys and a GraalVM-native sidecar that protects a service without becoming its outage.
+      summary: Generated tokens and a GraalVM-native sidecar that protects a service without becoming its outage.
       stage: done
       kind: lab
       tags: [java, micronaut, graalvm, concurrency, aws-cdk, testing, security]
@@ -32,7 +32,7 @@ sources: []
     card: docs/portfolio-card.md
     media: [docs/media/native-vs-jvm.svg, docs/media/vt-vs-reactor.svg]
     meta:
-      summary: API keys and a GraalVM-native sidecar that protects a service without becoming its outage.
+      summary: Generated tokens and a GraalVM-native sidecar that protects a service without becoming its outage.
       stage: done
       kind: lab
       tags: [java, micronaut, graalvm, concurrency, aws-cdk, testing, security]

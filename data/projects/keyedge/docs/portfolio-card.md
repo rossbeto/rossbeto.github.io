@@ -4,10 +4,10 @@
 be files in this repository. Tested by scripts/tests/test_docs_policy.py (make docs-policy). -->
 
 ## Title
-keyedge: API keys and a native sidecar
+keyedge: Generated tokens and a native sidecar
 
 ## Pitch
-How do you issue and rotate API keys safely, and check every request next to the service without making the
+How do you issue and rotate tokens safely, and check every request next to the service without making the
 checker the next outage? A Java 25 lab, run entirely on two local AWS emulators:
 - a control plane that stores only peppered hashes, with idempotent creation and overlap rotation;
 - a GraalVM-native sidecar: cached verdicts with single flight, a lock-free limiter proven with jcstress,
