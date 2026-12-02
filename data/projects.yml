@@ -41,3 +41,13 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: ai-evals
+    mode: local
+    repo: rossbeto/prj_ai_evals
+    repo_public: true
+    meta:
+      summary: "Eval harness for a RAG service, with code graders, a budget-capped model judge and a per-stage gate that can fail CI."
+      stage: active
+      kind: lab
+      tags: [python, llm, evals, rag, anthropic, ci, ollama]
+      order: 12
