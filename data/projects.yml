@@ -41,3 +41,16 @@ sources:
       kind: lab
       tags: [django, celery, llm, ollama, aws-bedrock, anthropic, docker, postgres]
       order: 3
+  - slug: packer-hardened-rabbitmq-ami
+    mode: local
+    repo: rossbeto/prj_packer_rabbitmq
+    repo_public: true
+    card: portfolio-card.md
+    media: [media/boot-sequence.svg, media/verification-ladder.svg]
+    meta:
+      summary: A hardened RabbitMQ 4 server image for AWS (Debian 13) that loads its users and queues from Secrets Manager at boot, with no secret inside.
+      stage: active
+      kind: lab
+      tags: [packer, rabbitmq, aws, security, hardening, ansible, terraform, testing]
+      featured: false
+      order: 4
