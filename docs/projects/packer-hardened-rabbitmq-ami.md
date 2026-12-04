@@ -82,7 +82,3 @@ Packer 1.16 · amazon-ebs · Debian 13 · RabbitMQ 4.0 · Erlang 27 · Ansible (
 ## Links
 
 - [Repository](https://github.com/rossbeto/prj_packer_rabbitmq)
-- [README](https://github.com/rossbeto/prj_packer_rabbitmq/blob/HEAD/README.md)
-- [Security controls: for each one, the threat, the code and the check](https://github.com/rossbeto/prj_packer_rabbitmq/blob/HEAD/docs/security-controls.md)
-- [Runbook for the first real build](https://github.com/rossbeto/prj_packer_rabbitmq/blob/HEAD/docs/first-real-build.md)
-- [Architecture](https://github.com/rossbeto/prj_packer_rabbitmq/blob/HEAD/docs/architecture.md)
