@@ -42,7 +42,7 @@ Live URLs: none yet. Record them here when a host goes live.
   - the deploy job runs this workflow's own copy of `deploy/<host>/` (never the branch's) on the built
     files, then runs the smoke test.
 - **Pinned CLIs:** `deploy/<host>/package.json` holds one exact version, plus a lockfile (installed with
-  `npm ci`; Dependabot proposes updates). `.npmrc` keeps registry URLs out of the lockfile.
+  `npm ci`; bump the version by hand; Dependabot is parked as `.github/dependabot`). `.npmrc` keeps registry URLs out of the lockfile.
 
 ## Commands
 ```bash
