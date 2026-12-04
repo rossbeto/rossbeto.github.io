@@ -76,6 +76,4 @@ Upload invoices, get validated data back, and let a person check only the doubtf
 Python 3.13 · Django 6.1 · Django Ninja · Celery · Redis 8 · PostgreSQL 18 · Anthropic SDK (API, Amazon Bedrock) · Ollama · Qwen3 8B · Pydantic · pypdf · structlog · uvicorn · Docker Compose · Testcontainers · mypy strict · import-linter
 
 ## Links
-
-- Source: private for now; a walkthrough is available on request.
-- Generated from a project template in my skeletons catalog, then extended with the local-model provider.
+- [Repository](https://github.com/rossbeto/sk-ai-doc-extract)
