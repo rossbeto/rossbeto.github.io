@@ -70,8 +70,3 @@ Python 3.13 · FastAPI · AWS Emulator (Kinesis, S3, SQS, IAM, STS) · boto3 · 
 
 ## Links
 - [Repository](https://github.com/rossbeto/prj_event_pipeline_lab)
-- [README](https://github.com/rossbeto/prj_event_pipeline_lab/blob/HEAD/README.md)
-- [What the lake gets: the handoff contract](https://github.com/rossbeto/prj_event_pipeline_lab/blob/HEAD/contracts/handoff-contract.md)
-- [Kinesis and Kafka compared, with measurements](https://github.com/rossbeto/prj_event_pipeline_lab/blob/HEAD/docs/adr/0006-transport-interface-and-header-envelope.md)
-- [Runbook: one section per alert](https://github.com/rossbeto/prj_event_pipeline_lab/blob/HEAD/ops/runbook.md)
-- [Capacity and load test](https://github.com/rossbeto/prj_event_pipeline_lab/blob/HEAD/docs/capacity.md)
