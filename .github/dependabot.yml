@@ -10,3 +10,12 @@ updates:
     schedule: { interval: weekly }
     groups:
       actions: { patterns: ["*"] }
+  - package-ecosystem: npm         # the pinned vercel CLI (deploy/vercel/package-lock.json)
+    directory: "/deploy/vercel"
+    schedule: { interval: weekly }
+  - package-ecosystem: npm         # the pinned netlify-cli CLI (deploy/netlify/package-lock.json)
+    directory: "/deploy/netlify"
+    schedule: { interval: weekly }
+  - package-ecosystem: npm         # the pinned wrangler CLI (deploy/cloudflare/package-lock.json)
+    directory: "/deploy/cloudflare"
+    schedule: { interval: weekly }

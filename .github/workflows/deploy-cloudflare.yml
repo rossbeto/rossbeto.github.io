@@ -1,0 +1,87 @@
+name: deploy-cloudflare
+
+# Deploys a branch to Cloudflare Workers (Free) (Phase 008). Manual only (Actions -> deploy-cloudflare -> Run workflow).
+#   target preview:    any branch; a temporary URL, the live site is unchanged
+#   target production: main only (checked before the build); the live site
+# The build job runs the branch's code without secrets; the deploy job runs this workflow's own
+# commit (deploy/cloudflare/ from the default branch) on the built files only (decision D-34). The token
+# is an environment secret of the GitHub environment 'cloudflare' (deploy/cloudflare/README.md).
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch, tag or commit SHA to build and deploy"
+        required: true
+        default: main
+        type: string
+      target:
+        description: "preview (temporary URL) or production (the live site; main only)"
+        required: true
+        default: preview
+        type: choice
+        options: [preview, production]
+
+run-name: cloudflare ${{ inputs.target }} from ${{ inputs.branch }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare              # one deploy per host at a time
+  cancel-in-progress: false        # never cut a deploy in half
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Production only from main
+        env:
+          TARGET: ${{ inputs.target }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          if [ "$TARGET" = production ] && [ "$BRANCH" != main ]; then
+            echo "::error::production deploys only from main (got '$BRANCH'); use target preview"
+            exit 1
+          fi
+
+  build:
+    needs: guard
+    uses: ./.github/workflows/build-site.yml  # zizmor: ignore[self-repository] (the standard form; actionlint checks it)
+    with:
+      branch: ${{ inputs.branch }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: cloudflare
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (this workflow's commit, not the branch)
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: deploy/cloudflare/package-lock.json
+      - name: The pinned CLI, from the lockfile
+        run: npm ci --prefix deploy/cloudflare --no-fund --no-audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: site
+      - id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_BRANCH: ${{ inputs.branch }}
+          DEPLOY_SHA: ${{ needs.build.outputs.sha }}
+          TARGET: ${{ inputs.target }}
+        run: deploy/cloudflare/deploy.sh "$TARGET" site
+      - name: Smoke test the deployed URL
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: deploy/smoke.sh "$URL"

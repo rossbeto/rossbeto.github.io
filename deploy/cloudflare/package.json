@@ -1,0 +1,8 @@
+{
+  "name": "deploy-cloudflare",
+  "private": true,
+  "description": "Pinned wrangler CLI for deploy/cloudflare (see deploy/cloudflare/README.md)",
+  "devDependencies": {
+    "wrangler": "4.157.0"
+  }
+}

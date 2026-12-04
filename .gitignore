@@ -12,3 +12,10 @@ docs/cv/index.md
 overrides/partials/profile_data.html
 docs/projects/index.md
 docs/cv/*.pdf
+# Phase 008: optional mirrors (deploy/<host>/)
+.deploy/
+deploy/*/.env
+deploy/*/node_modules/
+.vercel/
+.netlify/
+.wrangler/

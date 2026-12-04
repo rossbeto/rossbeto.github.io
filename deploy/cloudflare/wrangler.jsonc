@@ -1,0 +1,17 @@
+// An assets-only Worker (no "main", so no script): every request is a static-asset request, free and
+// unlimited on Workers Free (decision D-29). deploy.sh passes --name from settings.env.
+{
+  "name": "cv",
+  // At most the newest date the pinned wrangler's runtime supports (wrangler dev refuses a later one).
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    // The staged copy of site/ plus _headers, written by deploy.sh (never site/ itself).
+    "directory": "../../.deploy/cloudflare",
+    // Unknown paths get our 404.html with status 404.
+    "not_found_handling": "404-page",
+    // /cv -> /cv/ -> cv/index.html, the same URLs as GitHub Pages.
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -7,8 +7,13 @@ MATERIAL_IMAGE := squidfunk/mkdocs-material:9.8.1
 PYTHON_IMAGE := python:3.13-slim-trixie
 PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright/python:v1.64.1-noble
 PDF_LIBS := libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+SHELLCHECK_IMAGE := koalaman/shellcheck:v0.11.0
+ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12
+ZIZMOR := zizmor==1.33.1
+DEPLOY_HOSTS := vercel netlify cloudflare
 
-.PHONY: help sync generate pdf docker-pdf projects-sync projects-check social-images a11y zensical serve build test lint links terms check docker-serve clean
+.PHONY: help sync generate pdf docker-pdf projects-sync projects-check social-images a11y zensical serve build test lint links terms check docker-serve clean \
+	deploy-build deploy-doctor deploy-local deploy-smoke deploy-lint deploy-vercel deploy-netlify deploy-cloudflare
 
 help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/ —/'
@@ -80,4 +85,37 @@ docker-serve:    ## the same preview in a container (needs generated/ from a pre
 	docker run --rm -it -p 127.0.0.1:$(PORT):8000 -v $(CURDIR):/docs $(MATERIAL_IMAGE)
 
 clean:           ## remove build output
-	rm -rf site .cache generated
+	rm -rf site .cache generated .deploy
+
+# ------------------------------------------------------------------ optional mirrors (Phase 008)
+# Vercel, Netlify and Cloudflare serve the same prebuilt site/; GitHub Pages stays the canonical
+# site. Everything is per host in deploy/<host>/ (README there). No target below needs an account
+# except a real `deploy-<host>`.
+deploy-build:    ## the release build every deploy uses: all checks, the CV PDF required
+	PORTFOLIO_PDF=required $(MAKE) check
+
+deploy-doctor:   ## HOST=vercel|netlify|cloudflare: what a real deploy still needs (ONLINE=1 also asks the host)
+	@$(if $(filter $(HOST),$(DEPLOY_HOSTS)),,$(error HOST must be one of: $(DEPLOY_HOSTS)))
+	deploy/$(HOST)/deploy.sh doctor $(if $(ONLINE),--online)
+
+deploy-local: deploy-build  ## HOST=cloudflare|netlify: serve the staged site with the host's emulator on 127.0.0.1
+	@$(if $(filter $(HOST),$(DEPLOY_HOSTS)),,$(error HOST must be one of: $(DEPLOY_HOSTS)))
+	deploy/$(HOST)/deploy.sh local site
+
+deploy-smoke:    ## URL=…: smoke-check a deployed copy (a local emulator or a real host)
+	@$(if $(URL),,$(error URL=http://127.0.0.1:8787 or https://… is required))
+	deploy/smoke.sh $(URL)
+
+deploy-lint:     ## shellcheck, actionlint and zizmor on the deploy scripts and workflows (Docker, uvx)
+	docker run --rm -v $(CURDIR):/mnt -w /mnt $(SHELLCHECK_IMAGE) -x deploy/lib.sh deploy/smoke.sh deploy/*/deploy.sh
+	docker run --rm -v $(CURDIR):/repo -w /repo $(ACTIONLINT_IMAGE) -color
+	uvx $(ZIZMOR) --offline --min-severity low .github/workflows/build-site.yml .github/workflows/deploy-*.yml
+
+deploy-vercel: deploy-build      ## TARGET=preview|production (default preview); needs a Vercel account
+	deploy/vercel/deploy.sh $(or $(TARGET),preview) site
+
+deploy-netlify: deploy-build     ## TARGET=preview|production; needs a Netlify account; production costs 15 credits
+	deploy/netlify/deploy.sh $(or $(TARGET),preview) site
+
+deploy-cloudflare: deploy-build  ## TARGET=preview|production; needs a Cloudflare account
+	deploy/cloudflare/deploy.sh $(or $(TARGET),preview) site

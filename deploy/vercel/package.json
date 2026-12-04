@@ -1,0 +1,8 @@
+{
+  "name": "deploy-vercel",
+  "private": true,
+  "description": "Pinned vercel CLI for deploy/vercel (see deploy/vercel/README.md)",
+  "devDependencies": {
+    "vercel": "65.11.0"
+  }
+}

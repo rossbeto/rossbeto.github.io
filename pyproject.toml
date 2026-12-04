@@ -60,7 +60,7 @@ module = ["weasyprint", "weasyprint.*"]
 ignore_missing_imports = true
 
 [tool.codespell]
-skip = "./site,./.venv,./uv.lock,*.svg,*.sha256"
+skip = "./site,./.venv,./uv.lock,*.svg,*.sha256,./.deploy,./deploy/*/node_modules,package-lock.json"
 ignore-words-list = "hien,fpt"
 
 [tool.importlinter]

@@ -1,0 +1,8 @@
+{
+  "name": "deploy-netlify",
+  "private": true,
+  "description": "Pinned netlify-cli CLI for deploy/netlify (see deploy/netlify/README.md)",
+  "devDependencies": {
+    "netlify-cli": "27.16.2"
+  }
+}

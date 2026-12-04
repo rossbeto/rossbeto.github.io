@@ -34,6 +34,7 @@ instead. CI sets `PORTFOLIO_PDF=required`, so a deploy always has it.
 | `mkdocs.yml` | site configuration, navigation, the profile values |
 | `tests/` | the site builds in strict mode; the profile is on every page; no email or placeholder is published |
 | `scripts/` | offline link check, forbidden-terms check (hashed list) |
+| `deploy/` | optional mirrors on Vercel, Netlify and Cloudflare: one folder per host (config, script, pinned CLI, README) |
 
 ## Edit the CV
 
@@ -103,6 +104,20 @@ build and name the file.
 | Performance | Lighthouse by hand (Chrome DevTools → Lighthouse) on home, CV, a project and a post |
 | Toolchain | `make zensical`: trial build with Zensical (pinned), Material's successor; it builds this site unchanged |
 | Analytics | none (no cookies, nothing to consent to). To add later: a cookie-free counter such as GoatCounter via Material's `extra.analytics` |
+
+## Optional mirrors (Vercel, Netlify, Cloudflare)
+
+GitHub Pages is the site. The same prebuilt `site/` can also be served by Vercel, Netlify or Cloudflare
+(free plans). Each host has its own folder in [`deploy/`](deploy/README.md), its own manual workflow
+(`deploy-<host>`, with `branch` and `target: preview|production`), and its own GitHub environment for its
+token. `site_url` stays github.io (the canonical URL). None of them is live yet: going live needs an
+account and config values only, no code change.
+
+```bash
+make deploy-local HOST=cloudflare        # the host's emulator on 127.0.0.1 (no account needed)
+make deploy-smoke URL=http://127.0.0.1:8787
+make deploy-doctor HOST=cloudflare       # what a real deploy still needs
+```
 
 ## Contact
 

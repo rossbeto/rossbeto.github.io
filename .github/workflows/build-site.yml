@@ -1,0 +1,56 @@
+name: build-site
+
+# Reusable build for the deploy-<host> workflows (Phase 008, decision D-30): the same `make check` as
+# ci.yml and pages.yml, with the CV PDF required, then `site/` as an artifact. This job runs the
+# branch's code, so it gets no secrets (D-34): the deploy job only receives the static files.
+on:
+  workflow_call:
+    inputs:
+      branch:
+        description: "Branch, tag or commit SHA to build"
+        required: true
+        type: string
+    outputs:
+      artifact:
+        description: "Name of the artifact holding site/"
+        value: ${{ jobs.build.outputs.artifact }}
+      sha:
+        description: "The commit that was built"
+        value: ${{ jobs.build.outputs.sha }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PORTFOLIO_PDF: required      # no CV PDF is a failed build (deploy/lib.sh checks again)
+    outputs:
+      artifact: site-${{ github.run_id }}-${{ github.run_attempt }}
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.branch }}
+          fetch-depth: 0            # the forbidden-terms check reads commit messages
+          persist-credentials: false
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+      - name: WeasyPrint's system libraries (the CV PDF)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+      - run: uv sync --frozen
+      - run: make check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-${{ github.run_id }}-${{ github.run_attempt }}
+          path: site
+          if-no-files-found: error
+          retention-days: 1
