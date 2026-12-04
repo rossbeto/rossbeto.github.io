@@ -89,6 +89,7 @@ nav:
       - keyedge: projects/keyedge.md
       - ai-doc-extract: projects/ai-doc-extract.md
       - packer-hardened-rabbitmq-ami: projects/packer-hardened-rabbitmq-ami.md
+      - event-pipeline-lab: projects/event-pipeline-lab.md
   - Blog:
       - blog/index.md
       - Tags: blog/tags.md

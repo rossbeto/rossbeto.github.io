@@ -54,3 +54,16 @@ sources:
       tags: [packer, rabbitmq, aws, security, hardening, ansible, terraform, testing]
       featured: false
       order: 4
+  - slug: event-pipeline-lab
+    mode: local
+    repo: rossbeto/prj_event_pipeline_lab
+    repo_public: true
+    card: portfolio-card.md
+    media: [media/pipeline-flow.svg, media/same-numbers.svg]
+    meta:
+      summary: A local event pipeline for a made-up shop, from HTTP intake to a Delta table, where every row is checked against a known answer, on Kinesis or Kafka.
+      stage: done
+      kind: lab
+      tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
+      featured: false
+      order: 5

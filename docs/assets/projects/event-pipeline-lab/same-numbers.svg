@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+  <title id="t">The same reconciliation numbers on Kinesis, Kafka with JSON and Kafka with Avro</title>
+  <desc id="d">For the seed 42 run, the generator made 72,227 messages. The intake rejected 694 and accepted 71,533. Of those, 2,081 were duplicates, which leaves 69,452 distinct events. 69 broke an order rule and went to the dead-letter queue. 69,383 events were written to the raw zone, the landing area and the Delta table. The three runs, on Kinesis, on Kafka with JSON and on Kafka with Avro, gave exactly these numbers, and the PII scan found nothing in any of them.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+    .h { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .n { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bar { fill: #6366f1; }
+    .gone { fill: #f59e0b; }
+    .ok { fill: #047857; font-size: 13px; font-weight: 600; }
+  </style>
+  <text x="24" y="34" class="h" style="font-size:18px">Same pipeline, three transports, the same numbers (seed 42)</text>
+  <text x="24" y="56" class="s">Bar length is to scale. Orange = taken out on purpose, and counted.</text>
+
+  <!-- scale: 72,227 -> 560 px; x0 = 250 -->
+  <text x="24" y="98" class="h">Generated</text>
+  <rect x="250" y="82" width="560" height="22" class="bar"/>
+  <text x="822" y="99" class="n">72,227</text>
+
+  <text x="24" y="148" class="h">Accepted by the intake</text>
+  <rect x="250" y="132" width="554.6" height="22" class="bar"/>
+  <rect x="804.6" y="132" width="5.4" height="22" class="gone"/>
+  <text x="822" y="149" class="n">71,533</text>
+  <text x="250" y="172" class="s">694 rejected, each with a reason: 358 schema, 125 not an object, 108 unknown format, 103 invalid JSON</text>
+
+  <text x="24" y="212" class="h">Distinct events</text>
+  <rect x="250" y="196" width="538.5" height="22" class="bar"/>
+  <rect x="788.5" y="196" width="16.1" height="22" class="gone"/>
+  <text x="822" y="213" class="n">69,452</text>
+  <text x="250" y="236" class="s">2,081 duplicates removed (same event_id within 48 h)</text>
+
+  <text x="24" y="276" class="h">Written to the lake</text>
+  <rect x="250" y="260" width="538" height="22" class="bar"/>
+  <rect x="788" y="260" width="0.5" height="22" class="gone"/>
+  <text x="822" y="277" class="n">69,383</text>
+  <text x="250" y="300" class="s">69 broke an order rule and went to the dead-letter queue; raw zone = landing = Delta = 69,383</text>
+
+  <line x1="24" y1="322" x2="936" y2="322" stroke="#d1d5db"/>
+  <text x="24" y="352" class="h">Kinesis</text>
+  <text x="100" y="352" class="ok">✓ identical</text>
+  <text x="300" y="352" class="h">Kafka, JSON</text>
+  <text x="412" y="352" class="ok">✓ identical</text>
+  <text x="580" y="352" class="h">Kafka, Avro</text>
+  <text x="690" y="352" class="ok">✓ identical</text>
+  <text x="24" y="384" class="s">Every check of the three reconcile stages matched, and the PII scan found nothing, on all three runs.</text>
+  <text x="24" y="402" class="s">The switch is one config value: transport: kafka (and serialization: avro).</text>
+</svg>
