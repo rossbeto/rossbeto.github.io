@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: cookie-tamper-ext
+    mode: local
+    repo: rossbeto/prj_cookie_tamper_ext
+    meta:
+      summary: "Chrome and Firefox extension that removes, adds or rewrites cookies per site from declarative rules; foundation phase done."
+      stage: active
+      kind: lab
+      tags: [browser-extension, typescript, cookies, wxt, manifest-v3, clean-architecture, playwright]
+      order: 106
