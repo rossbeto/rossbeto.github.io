@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: demorec
+    mode: local
+    repo: rossbeto/prj_demo_recording
+    meta:
+      summary: "One CLI to record terminal, browser and Windows demos, finished as an MP4, a GIF within a size budget and a poster."
+      stage: active
+      kind: lab
+      tags: [python, cli, ffmpeg, playwright, docker, wsl2, screen-recording]
+      order: 109
