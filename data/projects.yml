@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: kinesis-shard-autoscaler
+    mode: local
+    repo: rossbeto/prj_kinesis_shard_autoscaler
+    meta:
+      summary: "Kinesis shard autoscaling rules as pure, tested Python functions (cooldowns, quota reserve, reconcile first) plus a traffic replay simulator."
+      stage: active
+      kind: lab
+      tags: [python, aws, kinesis, autoscaling, simulation, study]
+      order: 205
