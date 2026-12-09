@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: agentic-harness
+    mode: local
+    repo: rossbeto/prj_agentic_harness
+    meta:
+      summary: "A platform team's harness for coding agents: guidelines as code, fail-closed guardrails, skills with evals, an MCP server and an audit agent."
+      stage: active
+      kind: lab
+      tags: [ai-agents, claude-code, mcp, guardrails, evals, python, platform-engineering]
+      order: 112
