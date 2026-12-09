@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: deposit-management
+    mode: local
+    repo: rossbeto/DepositManagement
+    meta:
+      summary: "A personal Google Apps Script tool for term deposits: accounts, maturity actions, interest history, snapshots and reports in one Google Sheet."
+      stage: done
+      kind: lab
+      tags: [google-apps-script, google-sheets, javascript, personal-finance, clasp]
+      order: 114
