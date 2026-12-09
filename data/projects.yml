@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: doc-transformer
+    mode: local
+    repo: rossbeto/prj_doc_transformer
+    meta:
+      summary: "Django service that turns documents into two-column pages with vocabulary, translation and IPA, then posts them to publishing platforms."
+      stage: active
+      kind: lab
+      tags: [python, django, celery, nlp, spacy, provider-pattern, htmx]
+      order: 107
