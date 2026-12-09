@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: sso-integration-hub
+    mode: local
+    repo: rossbeto/prj_sso_integration_hub
+    meta:
+      summary: "Multi-tenant identity hub: SAML and OIDC federation, SCIM 2.0 provisioning, signed webhooks, an Admin API and console for two products."
+      stage: active
+      kind: lab
+      tags: [sso, oidc, saml, scim, dotnet, typescript, kubernetes]
+      order: 111
