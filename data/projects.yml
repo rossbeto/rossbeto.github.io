@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: vpn-homelab
+    mode: local
+    repo: rossbeto/prj_vpn_homelab
+    meta:
+      summary: "A personal WireGuard VPN server with switchable Unbound / AdGuard DNS filtering and a Docker lab that tests it end to end."
+      stage: active
+      kind: lab
+      tags: [wireguard, vpn, dns, nftables, docker, networking, study]
+      order: 210
