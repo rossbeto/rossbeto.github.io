@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: subnet-allocator
+    mode: local
+    repo: rossbeto/prj_subnet_allocator
+    meta:
+      summary: "Pure Terraform module that lays out shared-VPC subnets from YAML with fixed slots, so adding a group never moves existing addresses."
+      stage: active
+      kind: lab
+      tags: [terraform, aws, networking, vpc, ipam, study]
+      order: 202
