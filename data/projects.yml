@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: flight-price-scanner
+    mode: local
+    repo: rossbeto/prj_airasia_scanner
+    meta:
+      summary: "A scheduled Python job that checks public fare search pages and writes a signal file when a price falls in a target range."
+      stage: archived
+      kind: lab
+      tags: [python, playwright, scraping, cron, automation]
+      order: 115
