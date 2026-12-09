@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: otel-standard-lint
+    mode: local
+    repo: rossbeto/prj_otel_standard_lint
+    meta:
+      summary: "Lints OpenTelemetry collector configs, resource attributes, log records and alert conventions against configurable house rules before deploy."
+      stage: active
+      kind: lab
+      tags: [opentelemetry, observability, linter, python, cloudwatch, dynatrace, study]
+      order: 208
