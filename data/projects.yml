@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: resilient-orchestrator
+    mode: local
+    repo: rossbeto/prj_resilient_orchestrator
+    meta:
+      summary: "Durable sagas across unreliable downstream services: UNKNOWN as a state, outbox messaging, a reconciler and a measured resilience scorecard."
+      stage: done
+      kind: lab
+      tags: [python, sagas, resilience, distributed-systems, postgresql, rabbitmq, deterministic-simulation]
+      order: 101
