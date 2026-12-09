@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: aws-platform-products
+    mode: local
+    repo: rossbeto/prj_aws_platform_products
+    meta:
+      summary: "Self-service AWS products (S3, SNS, RDS, EKS tenant) with built-in guardrails, Rego checks on the Terraform plan, and a local emulator."
+      stage: active
+      kind: lab
+      tags: [aws, terraform, policy-as-code, rego, platform-engineering, kubernetes, gitops]
+      order: 113
