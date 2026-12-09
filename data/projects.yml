@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: python-io-concurrency-lab
+    mode: local
+    repo: rossbeto/prj_python_io_concurrency_lab
+    meta:
+      summary: "One I/O-bound Django endpoint under threads, gevent and asyncio on four servers: 28 experiments and open-model benchmarks against predictions."
+      stage: active
+      kind: lab
+      tags: [python, concurrency, gevent, asyncio, django, benchmarking, observability]
+      order: 102
