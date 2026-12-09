@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: repository-collector
+    mode: local
+    repo: rossbeto/prj_collector
+    meta:
+      summary: "Read-only tool that inventories GitHub organisations, tags repos with provenance and archives chosen ones as verified, reproducible tarballs."
+      stage: active
+      kind: lab
+      tags: [python, django, postgresql, job-queue, github-api, htmx, docker]
+      order: 108
