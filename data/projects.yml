@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: promotion-gate
+    mode: local
+    repo: rossbeto/prj_platform_promotion_gate
+    meta:
+      summary: "A check that promotes ci to stg to prd only if the earlier stage tested this exact commit with the named jobs, not just a green run."
+      stage: active
+      kind: lab
+      tags: [python, github-actions, ci-cd, release-engineering, supply-chain, study]
+      order: 203
