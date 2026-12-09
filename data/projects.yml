@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: vpn-prototype
+    mode: local
+    repo: rossbeto/prj_vpn_prototype
+    meta:
+      summary: "A multi-tenant VPN prototype: a control plane, WireGuard gateways that pull desired state, and per-tenant DNS policy on shared gateways."
+      stage: active
+      kind: lab
+      tags: [wireguard, vpn, control-plane, multi-tenant, dns, python, study]
+      order: 211
