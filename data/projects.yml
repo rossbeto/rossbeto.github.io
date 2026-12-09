@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: log-audit-router
+    mode: local
+    repo: rossbeto/prj_log_audit_router
+    meta:
+      summary: "Routes OpenTelemetry log records to general, restricted (audit) and APM outputs, with normalised log types and a fail-safe default for untagged logs."
+      stage: active
+      kind: lab
+      tags: [python, opentelemetry, logging, observability, security, study]
+      order: 204
