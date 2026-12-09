@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: quizreel
+    mode: local
+    repo: rossbeto/prj_quizreel
+    meta:
+      summary: "A studio that turns a question bank into quiz videos in English, Vietnamese and Chinese, with a job system and render workers."
+      stage: active
+      kind: lab
+      tags: [django, typescript, video, ffmpeg, i18n, job-queue, docker]
+      order: 110
