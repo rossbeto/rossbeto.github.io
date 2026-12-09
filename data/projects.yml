@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: ai-review-kit
+    mode: local
+    repo: rossbeto/prj_ai_review_kit
+    meta:
+      summary: "Linters for Claude Code skills plugins and GitHub Actions conventions, plus AI pull-request reviewer safety rules as tested functions."
+      stage: active
+      kind: lab
+      tags: [ai-tooling, claude-code, github-actions, linter, python, security, study]
+      order: 209
