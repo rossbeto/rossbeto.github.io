@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: scp-guardrails
+    mode: local
+    repo: rossbeto/prj_scp_guardrails
+    meta:
+      summary: "Terraform SCP loader with exemptions that fails the plan on unknown OUs, empty targets and AWS limits instead of silently dropping attachments."
+      stage: active
+      kind: lab
+      tags: [terraform, aws, aws-organizations, guardrails, policy-as-code, study]
+      order: 201
