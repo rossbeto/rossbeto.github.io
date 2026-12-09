@@ -67,3 +67,12 @@ sources:
       tags: [data-engineering, kafka, kinesis, avro, delta-lake, python, aws, observability]
       featured: false
       order: 5
+  - slug: redis-pattern-lab
+    mode: local
+    repo: rossbeto/prj_redis_pattern_lab
+    meta:
+      summary: "Redis patterns as naive vs correct pairs with an interleaving explorer; phases 1-5 of 18 verified, the rest planned and not yet verified."
+      stage: active
+      kind: lab
+      tags: [python, redis, valkey, caching, concurrency, testing, distributed-systems]
+      order: 103
